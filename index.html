@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Message 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe0ec, #e5dcff, #dff5ff);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.85);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 88%;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 10px 35px #d9a9cc;
+}
+
+h2 {
+    color: #e779a9;
+}
+
+#message {
+    color: #75516e;
+    font-size: 19px;
+    line-height: 2;
+    min-height: 130px;
+    white-space: pre-wrap;
+}
+
+button {
+    background: #f38db8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e779a9;
+    transform: scale(1.05);
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💗 A Little Message 💗</h2>
+
+    <p id="message"></p>
+
+    <button onclick="startTyping()">
+        อ่านอีกครั้ง 💌
+    </button>
+</div>
+
+<script>
+
+// ✏️ แก้ข้อความของคุณตรงนี้
+const text = `รักที่ย๊ากกกก ที่สุด อยากให้ตามใจ ไม่อยากให้ทำหน้าบึ้งเวลาไม่เข้าใจ 💗`;
+
+// ระบบพิมพ์ข้อความทีละตัว
+let timer;
+
+function startTyping() {
+    clearTimeout(timer);
+
+    const message = document.getElementById("message");
+    const letters = Array.from(text);
+    let index = 0;
+
+    message.textContent = "";
+
+    function typeText() {
+        if (index < letters.length) {
+            message.textContent += letters[index];
+            index++;
+            timer = setTimeout(typeText, 100);
+        }
+    }
+
+    typeText();
+}
+
+startTyping();
+
+// สร้างหัวใจลอย
+setInterval(() => {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["💗", "💕", "✨", "💖"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}, 500);
+
+</script>
+
+</body>
+</html>
